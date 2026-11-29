@@ -8,6 +8,9 @@ ScrCmd_message 815FB50
 ScrCmd_fadescreenswapbuffers 815FB90
 ScrCmd_hidemappopup 815FC78
 ScrCmd_bufferitemnameplural 815FD04
+#ifdef NO_HM_PARTY_CHECK
+ScrCmd_checkpartymove 815FBA4
+#endif
 CreateSpriteLoadTable 815fc5c
 WaitForAorBPress 806BA7C
 

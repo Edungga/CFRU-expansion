@@ -2671,6 +2671,68 @@ bool8 ScrCmd_message(struct ScriptContext* ctx)
 	return FALSE;
 }
 
+#ifdef NO_HM_PARTY_CHECK
+//Kanto+: FireRed's Cut, Rock Smash and Strength scripts check the party with this command.
+//With the HM item in the Bag, any Pokemon in the party can use the move.
+bool8 ScrCmd_checkpartymove(struct ScriptContext* ctx)
+{
+	u16 move = ScriptReadHalfword(ctx);
+	u16 item = ITEM_NONE;
+
+	switch (move)
+	{
+		case MOVE_CUT:
+			item = ITEM_HM01_CUT;
+			break;
+		case MOVE_FLY:
+			item = ITEM_HM02_FLY;
+			break;
+		case MOVE_SURF:
+			item = ITEM_HM03_SURF;
+			break;
+		case MOVE_STRENGTH:
+			item = ITEM_HM04_STRENGTH;
+			break;
+		case MOVE_DIVE:
+			item = ITEM_HM05_DIVE;
+			break;
+		case MOVE_ROCKSMASH:
+			item = ITEM_HM06_ROCK_SMASH;
+			break;
+		case MOVE_WATERFALL:
+			item = ITEM_HM07_WATERFALL;
+			break;
+		case MOVE_FLASH:
+			item = ITEM_TM70;
+			break;
+	}
+
+	gSpecialVar_LastResult = PARTY_SIZE;
+
+	if (item != ITEM_NONE)
+		gSpecialVar_LastResult = PartyHasMonWithFieldMovePotential(move, item, 0);
+	else //Not a field move, so keep the vanilla check
+	{
+		for (u32 i = 0; i < PARTY_SIZE; ++i)
+		{
+			if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
+				break;
+
+			if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG, NULL) && MonKnowsMove(&gPlayerParty[i], move))
+			{
+				gSpecialVar_LastResult = i;
+				break;
+			}
+		}
+	}
+
+	if (gSpecialVar_LastResult < PARTY_SIZE)
+		Var8004 = GetMonData(&gPlayerParty[gSpecialVar_LastResult], MON_DATA_SPECIES, NULL);
+
+	return FALSE;
+}
+#endif
+
 bool8 ScrCmd_hidemappopup(unusedArg struct ScriptContext * ctx)
 {
 	if (IsMapNamePopupTaskActive())

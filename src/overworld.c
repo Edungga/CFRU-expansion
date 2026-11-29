@@ -2404,6 +2404,9 @@ u8 PartyHasMonWithFieldMovePotential(u16 move, unusedArg u16 item, u8 surfingTyp
 		#ifdef ONLY_CHECK_ITEM_FOR_HM_USAGE
 		bool8 hasHM = CheckBagHasItem(item, 1) > 0;
 		#endif
+		#ifdef NO_HM_PARTY_CHECK
+		u8 firstMon = PARTY_SIZE;
+		#endif
 
 		for (u32 i = 0; i < PARTY_SIZE; ++i)
 		{
@@ -2416,12 +2419,21 @@ u8 PartyHasMonWithFieldMovePotential(u16 move, unusedArg u16 item, u8 surfingTyp
 				if (hasHM //Must have HM to prevent softlocks
 				&& (MonKnowsMove(mon, move) || CanMonLearnTMTutor(mon, item, 0) == CAN_LEARN_MOVE))
 					return i;
+				#ifdef NO_HM_PARTY_CHECK
+				if (hasHM && firstMon == PARTY_SIZE)
+					firstMon = i; //Kanto+: no Pokemon can use the move, so the first Pokemon uses it
+				#endif
 				#else
 				if (MonKnowsMove(mon, move))
 					return i;
 				#endif
 			}
 		}
+
+		#ifdef NO_HM_PARTY_CHECK
+		if (firstMon < PARTY_SIZE)
+			return firstMon;
+		#endif
 	}
 
 	#ifdef DEBUG_HMS

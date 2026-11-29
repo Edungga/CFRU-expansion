@@ -959,18 +959,19 @@ const u16 gFieldMoves[FIELD_MOVE_COUNT] =
 
 #ifndef UNBOUND //MODIFY THIS
 
+//Kanto+: FireRed's badges (Boulder 1, Cascade 2, Thunder 3, Rainbow 4, Soul 5, Marsh 6, Volcano 7, Earth 8)
 const u8 gFieldMoveBadgeRequirements[FIELD_MOVE_COUNT] =
 {
-        [FIELD_MOVE_FLY] = 1,
+        [FIELD_MOVE_FLASH] = 1,
         [FIELD_MOVE_CUT] = 2,
-        [FIELD_MOVE_ROCK_SMASH] = 3,
+        [FIELD_MOVE_FLY] = 3,
         [FIELD_MOVE_STRENGTH] = 4,
         [FIELD_MOVE_SURF] = 5,
-        [FIELD_MOVE_ROCK_CLIMB] = 6,
+        [FIELD_MOVE_ROCK_SMASH] = 6,
         [FIELD_MOVE_WATERFALL] = 7,
-        [FIELD_MOVE_DIVE] = 8,
+        [FIELD_MOVE_ROCK_CLIMB] = 6, //Not used in Kanto+
+        [FIELD_MOVE_DIVE] = 8, //Not used in Kanto+
         [FIELD_MOVE_DEFOG] = 0,
-        [FIELD_MOVE_FLASH] = 0,
 };
 
 #else //For Pokemon Unbound
@@ -1076,7 +1077,11 @@ void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
                          #ifdef FLAG_SANDBOX_MODE
                          FlagGet(FLAG_SANDBOX_MODE) ||
                          #endif
+                         #ifdef NO_HM_PARTY_CHECK
+                         CheckBagHasItem(ITEM_HM02_FLY, 1) > 0) //Kanto+: any Pokemon can Fly
+                         #else
                          (CheckBagHasItem(ITEM_HM02_FLY, 1) > 0 && CanMonLearnTMTutor(&mons[slotId], ITEM_HM02_FLY, 0) == CAN_LEARN_MOVE))
+                         #endif
                         #endif
                         )
                         {
@@ -1084,7 +1089,7 @@ void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
                                 ++k;
                         }
                 }
-
+                
                 if (k < MAX_MON_MOVES && !knowsDig) //Doesn't know 4 field moves
                 {
                         if (CanUseEscapeRopeOnCurrMap() //Only add if usable
