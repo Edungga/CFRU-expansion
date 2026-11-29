@@ -376,6 +376,9 @@ enum //These vars need to be one after the other (hence the enum)
 //#define NATURE_COLORS_ON_SUMMARY_SCREEN //will implement nature coloured stats and IV ranking in summary (Don't uncomment if you're using BW Summary Screen)
 #define MID_BATTLE_EVO //Comment this line to remove Mid-Battle Evolution.
 #define SKIP_INTRO_CONTROLS_GUIDE //Uncomment this line to remove the intro constrols guide.
+#define SKIP_INTRO_PIKACHU //Kanto+: also skip the Pikachu intro (needs SKIP_INTRO_CONTROLS_GUIDE)
+#define NEW_GAME_TEXT_SPEED_FAST //Kanto+: a fresh save starts with text speed Fast
+#define NEW_GAME_BATTLE_STYLE_SET //Kanto+: a fresh save starts with battle style Set
 #define FLAG_SPAWN_INVISIBLE 0xA0A //This feature allows us to spawn the player object as invisible after a warp, which can be useful for cutscenes, etc. Note that the camera will still be centered on the player.
 #define FLAG_PORTABLE_PC 0xA0B //Flag to Enable/Disable Pocket PC.
 #define VAR_GAME_DIFFICULTY 0x5157 //Var to store the game difficulty level. If 0 difficulty is normal(vanilla), if 1 its easy, if 2 its Hard, if 3 its Expert. ShouldGiveTrainerMonMaxFriendship and ShouldGiveTrainerMonMaxEVs need to be set at your choice in build_pokemon.c

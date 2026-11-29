@@ -822,3 +822,23 @@
 ##Battle prompt ("What will X do?") text starts 2 pixels further left so the last letter of long names fits in the window
 083FEB72 00
 #endif
+
+
+##Kanto+ patches (switches in src/config.h). Keep at the end of this file: it overrides CFRU's controls-guide skip.
+#ifdef SKIP_INTRO_CONTROLS_GUIDE
+#ifdef SKIP_INTRO_PIKACHU
+##Skip the Pikachu intro: no top bar, then go straight to Oak's speech
+0812EDA8 00 00 00 00
+0812EE8C C1 F7
+#endif
+#endif
+
+#ifdef NEW_GAME_TEXT_SPEED_FAST
+##SetDefaultOptions: text speed Fast
+08054960 02
+#endif
+
+#ifdef NEW_GAME_BATTLE_STYLE_SET
+##SetDefaultOptions: battle style Set
+08054980 02 20 08 43 00 00
+#endif
